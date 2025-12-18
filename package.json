@@ -1,0 +1,24 @@
+{
+  "name": "ger-vis-test",
+  "version": "1.0.0",
+  "main": "script.js",
+  "scripts": {
+    "dev": "vite",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jungle-D/Ger-vis-test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jungle-D/Ger-vis-test/issues"
+  },
+  "homepage": "https://github.com/jungle-D/Ger-vis-test#readme",
+  "description": "",
+  "devDependencies": {
+    "vite": "^6.0.3"
+  }
+}
