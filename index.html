@@ -9,11 +9,77 @@
 <body>
     <div id="canvas-container"></div>
 
+    <!-- 摄像头窗口 -->
+    <div id="camera-container" class="camera-container hidden">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="gesture-canvas"></canvas>
+        <div class="camera-status" id="camera-status">手势识别中...</div>
+    </div>
+
+    <!-- 手势操作规则面板 -->
+    <div id="gesture-guide" class="gesture-guide hidden">
+        <div class="guide-title">🎮 手势操作指南</div>
+        <div class="guide-content">
+            <div class="guide-section">
+                <div class="section-label">基础控制</div>
+                <div class="guide-item">
+                    <div class="guide-icon">✋</div>
+                    <div class="guide-text">
+                        <strong>拖拽旋转</strong>
+                        <span>移动手掌控制视角</span>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-icon">🤏</div>
+                    <div class="guide-text">
+                        <strong>捏合缩放</strong>
+                        <span>拇指食指控制远近</span>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-section">
+                <div class="section-label">形状切换 <span class="hold-hint">保持0.5秒</span></div>
+                <div class="guide-item shape-gesture">
+                    <div class="guide-icon">👍</div>
+                    <div class="guide-text">
+                        <strong>竖大拇指</strong>
+                        <span>切换到球体</span>
+                    </div>
+                </div>
+                <div class="guide-item shape-gesture">
+                    <div class="guide-icon">✌️</div>
+                    <div class="guide-text">
+                        <strong>比V手势</strong>
+                        <span>切换到立方体</span>
+                    </div>
+                </div>
+                <div class="guide-item shape-gesture">
+                    <div class="guide-icon">✊</div>
+                    <div class="guide-text">
+                        <strong>握拳</strong>
+                        <span>切换到金字塔</span>
+                    </div>
+                </div>
+                <div class="guide-item shape-gesture">
+                    <div class="guide-icon">🖐️</div>
+                    <div class="guide-text">
+                        <strong>张开五指</strong>
+                        <span>随机切换形状</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="guide-tips">
+            <div class="tip">💡 保持手势稳定 0.5 秒即可触发</div>
+        </div>
+    </div>
+
     <div class="ui-container">
         <div class="controls">
             <button class="btn active" data-shape="sphere">球体</button>
             <button class="btn" data-shape="cube">立方体</button>
             <button class="btn" data-shape="tetrahedron">金字塔</button>
+            <button class="btn camera-btn" id="cameraToggle">📷 开启手势</button>
         </div>
         <div class="color-picker-container">
             <label for="colorPicker">粒子颜色：</label>
@@ -37,6 +103,10 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
 
     <script src="script.js"></script>
 </body>
